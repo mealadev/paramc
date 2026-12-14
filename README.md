@@ -139,7 +139,7 @@ jobs:
 Or use the reusable composite action directly from `mealadev/paramc@v1.0.0`:
 
 ```yaml
-      - uses: mealadev/paramc@v1.0.0
+      - uses: mealadev/paramc@v1
         with:
           file: vehicles/quad-x500.loom
           output: dist/quad-x500.param
