@@ -1,0 +1,11 @@
+meta {
+  name = "gps-ublox-f9p"
+  stack = "ardupilot"
+  description = "u-blox ZED-F9P RTK GNSS receiver at 10Hz"
+}
+
+params {
+  GPS_TYPE = 1
+  GPS_AUTO_CONFIG = 1
+  GPS_RATE_MS = 100
+}

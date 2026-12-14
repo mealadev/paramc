@@ -1,0 +1,13 @@
+meta {
+  name = "frame-quad-x"
+  stack = "ardupilot"
+  description = "Standard Quad-X multirotor frame geometry"
+}
+
+params {
+  FRAME_CLASS = 1
+  FRAME_TYPE = 1
+  EK3_ENABLE = 1
+  AHRS_EKF_TYPE = 3
+  LOG_BACKEND_TYPE = 1
+}

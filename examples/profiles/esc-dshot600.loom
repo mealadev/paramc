@@ -1,0 +1,14 @@
+meta {
+  name = "esc-dshot600"
+  stack = "ardupilot"
+  description = "BLHeli_32 / AM32 DShot600 ESC configuration with bidirectional telemetry"
+}
+
+params {
+  MOT_PWM_TYPE = 6
+  SERVO_BLH_AUTO = 1
+  SERVO_DSHOT_ESC = 1
+  MOT_SPIN_ARM = 0.08
+  MOT_SPIN_MIN = 0.12
+  MOT_SPIN_MAX = 0.95
+}

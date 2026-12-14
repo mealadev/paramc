@@ -1,0 +1,27 @@
+meta {
+  name = "px4-x500-dev"
+  stack = "px4"
+  firmware = "px4-1.15"
+  description = "Holybro X500 V2 running PX4 v1.15"
+}
+
+params {
+  SYS_AUTOSTART = 4001
+  DSHOT_CONFIG = 600
+  DSHOT_TEL_CFG = 1
+  BAT1_N_CELLS = 4
+  BAT1_CAPACITY = 5000.0
+  BAT1_V_CHARGED = 4.2
+  BAT1_V_EMPTY = 3.5
+  MC_ROLLRATE_P = 0.15
+  MC_ROLLRATE_I = 0.20
+  MC_ROLLRATE_D = 0.003
+  MC_PITCHRATE_P = 0.15
+  MC_PITCHRATE_I = 0.20
+  MC_PITCHRATE_D = 0.003
+  MC_YAWRATE_P = 0.20
+  MC_YAWRATE_I = 0.10
+  GF_MAX_HOR_DIST = 400.0
+  GF_MAX_VER_DIST = 120.0
+  SDLOG_PROFILE = 3
+}

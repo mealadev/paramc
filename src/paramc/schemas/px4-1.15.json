@@ -1,0 +1,27 @@
+{
+  "id": "px4-1.15",
+  "stack": "px4",
+  "version": "1.15",
+  "description": "PX4 Autopilot v1.15 core airframe, DShot, battery, EKF2, and multicopter rate parameters",
+  "parameters": {
+    "SYS_AUTOSTART": {"type": "int", "min": 0, "max": 1000000, "description": "Airframe autostart ID"},
+    "DSHOT_CONFIG": {"type": "int", "enum": [0, 150, 300, 600, 1200], "description": "DShot protocol speed"},
+    "DSHOT_TEL_CFG": {"type": "int", "enum": [0, 1, 2], "description": "DShot telemetry configuration"},
+    "BAT1_N_CELLS": {"type": "int", "min": 1, "max": 16, "description": "Number of cells in battery 1"},
+    "BAT1_CAPACITY": {"type": "float", "min": -1.0, "max": 1000000.0, "description": "Battery 1 capacity in mAh"},
+    "BAT1_V_CHARGED": {"type": "float", "min": 3.0, "max": 4.5, "description": "Full cell voltage"},
+    "BAT1_V_EMPTY": {"type": "float", "min": 2.5, "max": 4.0, "description": "Empty cell voltage"},
+    "MC_ROLLRATE_P": {"type": "float", "min": 0.01, "max": 0.5, "description": "Roll rate P gain"},
+    "MC_ROLLRATE_I": {"type": "float", "min": 0.0, "max": 1.0, "description": "Roll rate I gain"},
+    "MC_ROLLRATE_D": {"type": "float", "min": 0.0, "max": 0.05, "description": "Roll rate D gain"},
+    "MC_PITCHRATE_P": {"type": "float", "min": 0.01, "max": 0.5, "description": "Pitch rate P gain"},
+    "MC_PITCHRATE_I": {"type": "float", "min": 0.0, "max": 1.0, "description": "Pitch rate I gain"},
+    "MC_PITCHRATE_D": {"type": "float", "min": 0.0, "max": 0.05, "description": "Pitch rate D gain"},
+    "MC_YAWRATE_P": {"type": "float", "min": 0.0, "max": 1.0, "description": "Yaw rate P gain"},
+    "MC_YAWRATE_I": {"type": "float", "min": 0.0, "max": 1.0, "description": "Yaw rate I gain"},
+    "EKF2_GPS_CHECK": {"type": "int", "min": 0, "max": 1023, "description": "EKF2 GPS quality check bitmask"},
+    "GF_MAX_HOR_DIST": {"type": "float", "min": 0.0, "max": 10000.0, "description": "Geofence max horizontal distance (m)"},
+    "GF_MAX_VER_DIST": {"type": "float", "min": 0.0, "max": 1000.0, "description": "Geofence max vertical distance (m)"},
+    "SDLOG_PROFILE": {"type": "int", "min": 1, "max": 511, "description": "ULog logging profile bitmask"}
+  }
+}

@@ -1,0 +1,63 @@
+name: "paramc UAV Parameter Compiler"
+description: "Validate and compile declarative .loom UAV airframe configurations into ArduPilot/PX4 parameters."
+branding:
+  icon: "cpu"
+  color: "gray-dark"
+
+inputs:
+  file:
+    description: "Path to the root .loom vehicle configuration file"
+    required: true
+  output:
+    description: "Optional output file path for compiled parameters"
+    required: false
+    default: ""
+  format:
+    description: "Target output format (ardupilot-param, px4-params, px4-autostart, json)"
+    required: false
+    default: "ardupilot-param"
+  firmware:
+    description: "Target firmware schema override (e.g. ardupilot-4.5, px4-1.15)"
+    required: false
+    default: ""
+  strict:
+    description: "Fail if parameters are not present in the target firmware schema"
+    required: false
+    default: "false"
+
+outputs:
+  output-file:
+    description: "Path to the generated artifact (if output was specified)"
+    value: ${{ steps.run-paramc.outputs.output-file }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Install paramc
+      shell: bash
+      run: pip install "${{ github.action_path }}"
+
+    - name: Run paramc
+      id: run-paramc
+      shell: bash
+      run: |
+        ARGS=("${{ inputs.file }}")
+        if [ -n "${{ inputs.firmware }}" ]; then
+          ARGS+=("--firmware" "${{ inputs.firmware }}")
+        fi
+        if [ "${{ inputs.strict }}" = "true" ]; then
+          ARGS+=("--strict")
+        fi
+
+        if [ -n "${{ inputs.output }}" ]; then
+          mkdir -p "$(dirname "${{ inputs.output }}")"
+          paramc build "${ARGS[@]}" --format "${{ inputs.format }}" -o "${{ inputs.output }}"
+          echo "output-file=${{ inputs.output }}" >> "$GITHUB_OUTPUT"
+        else
+          paramc check "${ARGS[@]}"
+        fi
